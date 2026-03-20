@@ -8,7 +8,7 @@ body {
   font-family: Arial;
   background:#1f2f56;
   color:white;
-}.container { max-width:700px; margin:auto; padding:15px; }
+}.container { max-width:900px; margin:auto; padding:25px; }
 
 .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
 
@@ -35,13 +35,12 @@ button { padding:12px 20px; border:none; border-radius:10px; background:#2e4a7d;
 .result { margin-top:10px; text-align:center; font-size:18px; } </style>
 
 </head>
-<body><div class="container">  <div class="top">
-    <div>🪙 5</div>
-    <div class="timer">
-      <div class="bar"><span id="timeBar"></span></div>
-      <div id="time">15</div>
-    </div>
-    <div class="hearts">❤❤❤❤❤</div>
+<body><div class="container"><div class="timer">
+  <div class="bar"><span id="timeBar"></span></div>
+  <div id="time">15</div>
+</div>
+<div class="hearts">❤❤❤❤❤</div>
+
   </div>  <div class="question" id="question"></div>  <div class="answers" id="answers">
     <div class="card">1</div>
     <div class="card">2</div>
@@ -106,13 +105,13 @@ const questions = [
 
 let current = 0;
 let found = [];
-let time = 15;
+
 
 function loadQuestion() {
   document.getElementById("question").innerText = questions[current].q;
   document.getElementById("result").innerText = "";
   found = [];
-  time = 15;
+  
 }
 
 function checkAnswer() {
@@ -134,15 +133,7 @@ function checkAnswer() {
   }
 }
 
-setInterval(() => {
-  time--;
-  if (time <= 0) {
-    current = (current + 1) % questions.length;
-    loadQuestion();
-  }
-  document.getElementById("time").innerText = time;
-  document.getElementById("timeBar").style.width = (time/15*100) + "%";
-}, 1000);
+
 
 loadQuestion();
 </script></body>
