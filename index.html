@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>لعبة التخمين</title>
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#1f2f56;
+  color:white;
+}.container { max-width:700px; margin:auto; padding:15px; }
+
+.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; }
+
+.timer { display:flex; align-items:center; gap:10px; }
+
+.bar { width:120px; height:10px; background:#2e4a7d; border-radius:10px; overflow:hidden; }
+
+.bar span { display:block; height:100%; width:50%; background:#ff6b6b; }
+
+.hearts { color:#ff6b6b; font-size:20px; }
+
+.question { background:#2e4a7d; padding:15px; border-radius:10px; text-align:center; margin-bottom:15px; }
+
+.answers { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:20px; }
+
+.card { background:#3b5f86; padding:20px; border-radius:10px; text-align:center; font-size:22px; }
+
+.bottom { display:flex; gap:10px; }
+
+input { flex:1; padding:12px; border-radius:10px; border:none; font-size:16px; }
+
+button { padding:12px 20px; border:none; border-radius:10px; background:#2e4a7d; color:white; cursor:pointer; }
+
+.result { margin-top:10px; text-align:center; font-size:18px; } </style>
+
+</head>
+<body><div class="container">  <div class="top">
+    <div>🪙 5</div>
+    <div class="timer">
+      <div class="bar"><span id="timeBar"></span></div>
+      <div id="time">15</div>
+    </div>
+    <div class="hearts">❤❤❤❤❤</div>
+  </div>  <div class="question" id="question"></div>  <div class="answers" id="answers">
+    <div class="card">1</div>
+    <div class="card">2</div>
+    <div class="card">3</div>
+    <div class="card">4</div>
+    <div class="card">5</div>
+    <div class="card">6</div>
+  </div>  <div class="bottom">
+    <input id="input" placeholder="اكتب جوابك...">
+    <button onclick="checkAnswer()">✔</button>
+  </div>  <div class="result" id="result"></div></div><script>
+const questions = [
+  {
+    q: "فاكهة يصنع منها العصير؟",
+    a: {"برتقال":37,"تفاح":22,"موز":13,"فراولة":11,"رمان":9,"خوخ":8}
+  },
+  {
+    q: "شيء يساعدك في التنقل لكن عادة ما تسوقه بنفسك",
+    a: {"حافلة":33,"قطار":24,"تاكسي":17,"طائرة":11,"مترو":9,"ترام":6}
+  },
+  {
+    q: "شيء تجده في المدرسة",
+    a: {"سبورة":28,"قلم":23,"كتاب":19,"مقعد":12,"معلم":10,"حقيبة":8}
+  },
+  {
+    q: "شيء تفعله عند الاستيقاظ",
+    a: {"غسل الوجه":29,"تفريش الأسنان":24,"شرب ماء":16,"فتح الهاتف":12,"الصلاة":11,"الأكل":8}
+  },
+  {
+    q: "حيوان أليف مشهور",
+    a: {"قط":31,"كلب":26,"عصفور":14,"سمك":11,"أرنب":10,"سلحفاة":8}
+  },
+  {
+    q: "شيء يوجد في المطبخ",
+    a: {"ثلاجة":32,"فرن":21,"سكين":17,"ملعقة":12,"طبق":10,"كوب":8}
+  },
+  {
+    q: "شيء تلبسه في الشتاء",
+    a: {"معطف":30,"سترة":23,"وشاح":18,"قفازات":11,"قبعة":10,"حذاء":8}
+  },
+  {
+    q: "شيء يستخدم في السفر",
+    a: {"حقيبة":34,"جواز":22,"تذكرة":16,"هاتف":11,"مال":9,"خريطة":8}
+  },
+  {
+    q: "شيء تفعله في وقت الفراغ",
+    a: {"مشاهدة":27,"لعب":22,"نوم":18,"قراءة":13,"رياضة":11,"موسيقى":9}
+  },
+  {
+    q: "مكان تذهب إليه في العطلة",
+    a: {"بحر":35,"جبل":20,"منتجع":15,"حديقة":12,"مدينة":10,"قرية":8}
+  },
+  {
+    q: "شيء بارد نشربه",
+    a: {"ماء":33,"عصير":25,"مشروب غازي":14,"حليب":11,"شاي مثلج":9,"قهوة باردة":8}
+  },
+  {
+    q: "شيء لا تستطيع العيش بدونه",
+    a: {"ماء":36,"طعام":23,"هواء":18,"هاتف":9,"عائلة":8,"نوم":6}
+  }
+];
+
+let current = 0;
+let found = [];
+let time = 15;
+
+function loadQuestion() {
+  document.getElementById("question").innerText = questions[current].q;
+  document.getElementById("result").innerText = "";
+  found = [];
+  time = 15;
+}
+
+function checkAnswer() {
+  const input = document.getElementById("input").value.trim();
+  const answers = questions[current].a;
+
+  if (answers[input] && !found.includes(input)) {
+    found.push(input);
+    document.getElementById("result").innerText = input + " ✔ " + answers[input] + "%";
+  } else {
+    document.getElementById("result").innerText = "ترمتك ❌";
+  }
+
+  document.getElementById("input").value = "";
+
+  if (found.length === 6) {
+    current = (current + 1) % questions.length;
+    setTimeout(loadQuestion, 1000);
+  }
+}
+
+setInterval(() => {
+  time--;
+  if (time <= 0) {
+    current = (current + 1) % questions.length;
+    loadQuestion();
+  }
+  document.getElementById("time").innerText = time;
+  document.getElementById("timeBar").style.width = (time/15*100) + "%";
+}, 1000);
+
+loadQuestion();
+</script></body>
+</html>
